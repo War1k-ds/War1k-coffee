@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primitive palette — derived from dark forest / warm cream / acid lime references */
+    --p-forest: oklch(0.205 0.017 152);
+    --p-forest-elevated: oklch(0.255 0.022 152);
+    --p-forest-deep: oklch(0.165 0.014 152);
+    --p-cream: oklch(0.956 0.02 88);
+    --p-cream-dim: oklch(0.88 0.022 88);
+    --p-lime: oklch(0.935 0.185 119);
+    --p-espresso: oklch(0.28 0.035 55);
+    --p-alert: oklch(0.64 0.21 28);
+
+    /* Semantic tokens */
+    --brand-forest: var(--p-forest);
+    --brand-forest-elevated: var(--p-forest-elevated);
+    --brand-cream: var(--p-cream);
+    --brand-cream-dim: var(--p-cream-dim);
+    --brand-lime: var(--p-lime);
+    --brand-espresso: var(--p-espresso);
+
+    /* Component & shadcn bridge tokens (HSL fallbacks for library components) */
+    --background: 44 41% 93%;
+    --foreground: 145 17% 9%;
+    --card: 44 41% 93%;
+    --card-foreground: 145 17% 9%;
+    --popover: 44 41% 93%;
+    --popover-foreground: 145 17% 9%;
+    --primary: 84 98% 72%;
+    --primary-foreground: 145 17% 9%;
+    --secondary: 140 12% 16%;
+    --secondary-foreground: 44 41% 93%;
+    --muted: 44 20% 88%;
+    --muted-foreground: 145 8% 32%;
+    --accent: 84 98% 72%;
+    --accent-foreground: 145 17% 9%;
+    --destructive: 8 70% 45%;
+    --destructive-foreground: 44 41% 93%;
+    --border: 145 10% 78%;
+    --input: 145 10% 78%;
+    --ring: 84 98% 72%;
+    --radius: 0px;
+    --sidebar-background: 145 17% 9%;
+    --sidebar-foreground: 44 41% 93%;
+    --sidebar-primary: 84 98% 72%;
+    --sidebar-primary-foreground: 145 17% 9%;
+    --sidebar-accent: 140 12% 16%;
+    --sidebar-accent-foreground: 44 41% 93%;
+    --sidebar-border: 140 12% 20%;
+    --sidebar-ring: 84 98% 72%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    background-color: var(--brand-forest);
+    color-scheme: dark;
+    overflow-x: clip;
+    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100dvh;
+    overflow-x: clip;
+    background-color: var(--brand-forest);
+    color: var(--brand-cream);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--brand-lime);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--brand-lime);
+    color: var(--brand-forest);
+  }
+}
+
+.font-display {
+  font-family: 'Unbounded', 'Manrope', sans-serif;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Subtle film grain on full-bleed solid fields without intercepting input */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/%3E%3C/svg%3E");
+}
+
+@keyframes marquee-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes ring-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-marquee {
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-slow {
+  animation: marquee-left 52s linear infinite;
+}
+
+.animate-spin-slow {
+  animation: ring-spin 28s linear infinite;
+}
+
+@media (hover: hover) {
+  .menu-grid:hover .menu-card:not(:hover) {
+    opacity: 0.78;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Explicit color-mix utilities for CSS-variable opacity (Tailwind var alpha modifiers are unsupported) */
+.u-bg-brand-lime-30 { background-color: color-mix(in srgb, var(--brand-lime) 30%, transparent); }
+.u-border-brand-lime-40 { border-color: color-mix(in srgb, var(--brand-lime) 40%, transparent); }
+.u-bg-brand-lime-10 { background-color: color-mix(in srgb, var(--brand-lime) 10%, transparent); }
+.u-border-brand-forest-20 { border-color: color-mix(in srgb, var(--brand-forest) 20%, transparent); }
+.u-bg-brand-forest-80 { background-color: color-mix(in srgb, var(--brand-forest) 80%, transparent); }
+.u-text-brand-forest-55 { color: color-mix(in srgb, var(--brand-forest) 55%, transparent); }
+.u-text-brand-forest-72 { color: color-mix(in srgb, var(--brand-forest) 72%, transparent); }
+.u-border-brand-forest-15 { border-color: color-mix(in srgb, var(--brand-forest) 15%, transparent); }
+.u-text-brand-forest-70 { color: color-mix(in srgb, var(--brand-forest) 70%, transparent); }
+.u-border-brand-forest-10 { border-color: color-mix(in srgb, var(--brand-forest) 10%, transparent); }
+.u-border-brand-cream-40 { border-color: color-mix(in srgb, var(--brand-cream) 40%, transparent); }
+.u-border-brand-forest-30 { border-color: color-mix(in srgb, var(--brand-forest) 30%, transparent); }
+.u-text-brand-forest-60 { color: color-mix(in srgb, var(--brand-forest) 60%, transparent); }
+.u-text-brand-forest-75 { color: color-mix(in srgb, var(--brand-forest) 75%, transparent); }
+.u-text-brand-forest-80 { color: color-mix(in srgb, var(--brand-forest) 80%, transparent); }
+.u-bg-brand-forest-15 { background-color: color-mix(in srgb, var(--brand-forest) 15%, transparent); }
+.u-border-brand-forest-25 { border-color: color-mix(in srgb, var(--brand-forest) 25%, transparent); }
+.u-bg-brand-cream-95 { background-color: color-mix(in srgb, var(--brand-cream) 95%, transparent); }
+.u-text-brand-forest-65 { color: color-mix(in srgb, var(--brand-forest) 65%, transparent); }
+.u-border-brand-lime-30 { border-color: color-mix(in srgb, var(--brand-lime) 30%, transparent); }
+.u-bg-brand-lime-5 { background-color: color-mix(in srgb, var(--brand-lime) 5%, transparent); }
